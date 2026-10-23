@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview bi-office</title>
+<base href="../../">
+<link rel="stylesheet" href="assets/site/styles.css?v=20261024">
+<link rel="stylesheet" href="assets/site/scenes/carousel.css">
+<link rel="stylesheet" href="assets/site/scenes/bi-office.css">
+<style>
+  body{background:#E8E8E8;padding:24px 0}
+  .pv-tools{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px;font-family:var(--mono);font-size:12px}
+  .pv-tools button{border:1px solid #111214;border-radius:999px;padding:6px 12px}
+  #pv-wrap{margin:0 auto;max-width:720px;padding:0 16px}
+  #pv-wrap.pv-narrow{max-width:360px}
+  .pv-grid{display:block}
+  #pv-wrap.pv-narrow .pv-grid{grid-template-columns:minmax(0,1fr)}
+</style>
+</head>
+<body>
+<div class="pv-tools">
+  <button type="button" data-lang="es">ES</button>
+  <button type="button" data-lang="en">EN</button>
+  <button type="button" id="pv-w">360 px / ancho</button>
+</div>
+<div id="pv-wrap">
+  <div class="pv-grid">
+    <div class="win">
+      <div class="win__bar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__url mono">claude code · bi-agents / power bi</span><span class="win__tabs" role="tablist"><button type="button" role="tab" data-view="scene" aria-selected="true" data-i18n="tScene">En acción</button><button type="button" role="tab" data-view="team" aria-selected="false">Equipo</button></span></div>
+      <div class="win__body">
+        <!-- FRAGMENTO bi-office.html (se carga con fetch para no duplicarlo) -->
+        <div id="pv-frag"></div>
+        <div class="win__panel" data-panel="team" hidden style="padding:18px;color:#EDEDED">Panel Equipo (preview)</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var ES={};var EN={};
+  function apply(lang){
+    document.documentElement.lang=lang;
+    [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){
+      var k=el.getAttribute('data-i18n');
+      if(!(k in ES))ES[k]=el.textContent;
+      el.textContent=lang==='en'&&EN[k]?EN[k]:ES[k];
+    });
+  }
+  Promise.all([fetch('tools/scenes/bi-office.html').then(function(r){return r.text();}),fetch('tools/scenes/bi-office.en.json').then(function(r){return r.json();})]).then(function(r){
+    EN=r[1];EN.tScene='In action';
+    var holder=document.getElementById('pv-frag');
+    var tmp=document.createElement('div');tmp.innerHTML=r[0];
+    holder.replaceWith(tmp.firstElementChild);
+    var s=document.createElement('script');s.src='assets/site/scenes/carousel.js';document.body.appendChild(s);
+    var q=new URLSearchParams(location.search).get('lang');if(q)apply(q);
+  });
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});});
+  document.querySelectorAll('.win__tabs button').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.win__tabs button').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});document.querySelectorAll('.win__panel').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==t.getAttribute('data-view');});});});
+  document.getElementById('pv-w').addEventListener('click',function(){document.getElementById('pv-wrap').classList.toggle('pv-narrow');});
+})();
+</script>
+</body>
+</html>

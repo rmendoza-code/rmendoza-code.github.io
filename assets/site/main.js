@@ -68,10 +68,237 @@
     stkS:"(08) Tools I use<br>every day", stk3:"Orchestration", stk4:"ERP &amp; method",
     cK1:"(10) Got a process that deserves an agent?", cK2:"I reply within 24 h", c1:"Let's", c2:"talk ↗",
     cP:"I’m looking to join a team taking AI agents into real processes. If your project needs someone who understands the process, the data and the agent, let’s talk.",
-    figcap:"Rod — 3D version, 2026", copy:"Copy", foot:"Made in Mexico City · with data and coffee", top:"Back to top ↑"
+    figcap:"Rod — 3D version, 2026", copy:"Copy", foot:"Made in Mexico City · with data and coffee", top:"Back to top ↑",
+    /* AI Lab: escenas y Saber más */
+    tScene:"In action",
+    moreBtn:"Learn more",
+    close:"Close",
+    mRoles:"Roles",
+    mTools:"Tools",
+    mMem:"Memory",
+    mMcp:"MCP",
+    mGuard:"Guardrails",
+    mStack:"Stack",
+    mbiT:"Multi-agent system (Claude Code)",
+    mbiC:"An orchestrator interviews the user, drafts a staged plan and splits the work among specialists. The Power BI report comes out of code generators and a reviewer accepts or rejects each delivery.",
+    mbi_ro1:"Orchestrator",
+    mbi_ro2:"Data analyst",
+    mbi_ro3:"Data engineer",
+    mbi_ro4:"UX/UI",
+    mbi_ro5:"Documenter",
+    mbi_ro6:"Generators",
+    mbi_ro7:"Reviewer",
+    mbi_me1:"Shared memory.md with the approved plan, one writer per folder",
+    mbi_gu1:"Plan approved by the user before building",
+    mbi_gu2:"Reviewer who accepts or rejects",
+    mbi_gu3:"Declared validation level: prepared, reviewed or validated in Power BI",
+    mbi_st1:"Claude Code",
+    mbi_st2:"Power BI PBIP",
+    mbi_st3:"PBIR",
+    mbi_st4:"TMDL",
+    mhaT:"Multi-agent harness (Claude Code), pilot",
+    mhaC:"A low-cost model classifies each email or alert and archives anything unrelated. If it is relevant, an orchestrator builds a plan and launches four specialists in parallel that investigate read-only. The output is a report with evidence, root cause, a fix plan with validation and rollback, and a draft reply.",
+    mha_ro1:"Triage",
+    mha_ro2:"Orchestrator",
+    mha_ro3:"Semantic model",
+    mha_ro4:"Pipelines",
+    mha_ro5:"Code",
+    mha_ro6:"Lakehouse",
+    mha_ro7:"Report",
+    mha_gu1:"Read-only (allowlist wrapper and hook)",
+    mha_gu2:"Scope limited to authorized workspaces",
+    mha_gu3:"Email is untrusted data (prompt injection)",
+    mha_gu4:"Agents cannot send anything",
+    mha_gu5:"Privacy in the report",
+    mha_gu6:"Daily cap on investigations",
+    mha_gu7:"A human reviews and applies",
+    mha_st1:"Claude Code",
+    mha_st2:"Microsoft Fabric",
+    mha_st3:"Parallel subagents",
+    mhoT:"Multi-agent with router (Dify)",
+    mhoC:"Assistant for guests of a boutique hotel. A classifier routes each message to one of three agents with function calling, memory and their own tools. Each agent has its own persona, rules and only the tools it needs.",
+    mho_ro1:"Classifier",
+    mho_ro2:"Reservations",
+    mho_ro3:"Invoicing (CFDI)",
+    mho_ro4:"Availability",
+    mho_he1:"search_info_hotel (official hotel source)",
+    mho_he2:"Google Sheets batch_get",
+    mho_he3:"Tavily",
+    mho_he4:"Wikipedia",
+    mho_me1:"Conversation memory per agent",
+    mho_me2:"Source citations enabled",
+    mho_st1:"Dify",
+    mho_st2:"gpt-4o-mini",
+    mho_st3:"Function calling",
+    mlgT:"Under construction (Python + LangGraph)",
+    mlgC:"Port of the hotel concierge from Dify to code, to cover what low-code does not provide. The design is already validated in the prototype; the typed-state graph, the RAG and the controls are being built.",
+    mlg_ro1:"Input guardrail",
+    mlg_ro2:"Router",
+    mlg_ro3:"RAG",
+    mlg_ro4:"Tools",
+    mlg_ro5:"RFC validation",
+    mlg_ro6:"Human approval",
+    mlg_he1:"Availability in Sheets",
+    mlg_me1:"RAG with embeddings and a vector database (hotel policies)",
+    mlg_me2:"Typed state and memory",
+    mlg_gu1:"Off-topic and personal data",
+    mlg_gu2:"RFC validation",
+    mlg_gu3:"Human approval with interrupt() before issuing an invoice",
+    mlg_st1:"Python",
+    mlg_st2:"LangGraph",
+    mlg_st3:"Evaluation with test cases and traces",
+    mlg_st4:"Public demo and REST API (planned)",
+    mmcT:"Workflow with agent and own MCP server (n8n)",
+    mmcC:"Requests come in through a webhook, are classified and a Switch routes them to Slack, Notion, Gmail or Sheets. When a meeting must be scheduled, an agent uses an MCP client connected to my own MCP server.",
+    mmc_ro1:"Classifier (sub-workflow)",
+    mmc_ro2:"Switch by category",
+    mmc_ro3:"Agent (OpenAI or Claude)",
+    mmc_he1:"Slack",
+    mmc_he2:"Notion",
+    mmc_he3:"Gmail",
+    mmc_he4:"Google Sheets",
+    mmc_mc1:"Own MCP server (MCP Server Trigger)",
+    mmc_mc2:"MCP client in the agent",
+    mmc_mc3:"date_time",
+    mmc_mc4:"crear_evento (Google Calendar)",
+    mmc_mc5:"serpapi (web search)",
+    mmc_mc6:"enviar_email (Gmail)",
+    mmc_gu1:"Deterministic rules (Switch) where enough",
+    mmc_gu2:"Global error workflow with Slack alert",
+    mmc_st1:"n8n",
+    mmc_st2:"Webhooks",
+    mmc_st3:"REST APIs",
+    mmc_st4:"Sub-workflows",
+    mrgT:"RAG pipeline (Langflow), diploma project",
+    mrgC:"It loads the Federal Civil Code, splits it into chunks, generates embeddings and stores them in a vector database. Each question runs a similarity search and an LLM answers using only the retrieved context.",
+    mrg_me1:"Split Text (chunk 1000, overlap 200)",
+    mrg_me2:"Embeddings text-embedding-3-small",
+    mrg_me3:"AstraDB as vector store (top-4)",
+    mrg_gu1:"Answers \"I do not know\" if the context is not enough",
+    mrg_gu2:"Temperature 0.1",
+    mrg_st1:"Langflow",
+    mrg_st2:"AstraDB",
+    mrg_st3:"OpenAI",
+    mrg_st4:"gpt-4o-mini",
+    mfbT:"Data agent (Microsoft Fabric), in production",
+    mfbC:"Users ask in natural language and the agent answers with DAX queries over a live semantic model and its certified measures, not with invented figures.",
+    mfb_he1:"Semantic model",
+    mfb_he2:"Existing measures",
+    mfb_he3:"DAX queries generated by the agent",
+    mfb_gu1:"It only queries the semantic model and its measures, so the figure matches the official dashboard",
+    mfb_st1:"Microsoft Fabric Data Agent",
+    mfb_st2:"DAX",
+    mauT:"LLM automations (Make and n8n)",
+    mauC:"Flows where the LLM is one more step of the business process. Four cases: a voice agent that schedules, invoice extraction to JSON, meeting minutes and a Telegram assistant that handles voice notes.",
+    mau_he1:"Vapi",
+    mau_he2:"Google Calendar",
+    mau_he3:"Google Drive",
+    mau_he4:"Google Sheets",
+    mau_he5:"Fireflies",
+    mau_he6:"Google Docs",
+    mau_he7:"Telegram",
+    mau_he8:"Email",
+    mau_gu1:"Structured JSON output",
+    mau_gu2:"Conditional routing (schedules or proposes an alternative)",
+    mau_st1:"Make",
+    mau_st2:"n8n",
+    mau_st3:"Webhooks",
+    sbNote:"Flow illustration · no real data",
+    sbList:"Flow steps",
+    sbA_rodrigo:"Rodrigo",
+    sbA_orch:"Orchestrator",
+    sbA_analyst:"Data analyst",
+    sbA_engineer:"Data engineer",
+    sbA_ux:"UX/UI",
+    sbA_doc:"Documenter",
+    sbA_reviewer:"Reviewer",
+    sbS1:"Rodrigo is interviewed, reviews and approves the plan (G0)",
+    sbS2:"The orchestrator hands out the work by stage",
+    sbS3:"Data analyst: insights and KPIs",
+    sbS4:"Data engineer: model, DAX and reconciliation against the source",
+    sbS5:"UX/UI: reviewed design and layout",
+    sbS6:"Documenter: manual and data dictionary",
+    sbS7:"The generators build the report (PBIR · TMDL)",
+    sbS8:"The reviewer rejects the delivery and sends it back",
+    sbS9:"Fix, QA and the reviewer accepts",
+    sbS10:"G8: final stage, publication in Power BI",
+    shNote:"Flow illustration · no real data",
+    shList:"Flow steps",
+    shA_triage:"Triage",
+    shA_orch:"Orchestrator",
+    shA_model:"Semantic model",
+    shA_pipe:"Pipelines",
+    shA_code:"Code",
+    shA_lake:"Lakehouse",
+    shA_human:"Rodrigo",
+    shP_inbox:"Email or alert",
+    shP_archive:"Archive",
+    shP_shield:"Read-only",
+    shP_report:"Report",
+    shS1:"An email or alert arrives: new mission",
+    shS2:"Triage classifies the email; unrelated mail is archived",
+    shS3:"The orchestrator draws up the investigation plan",
+    shS4:"Four specialists investigate in parallel",
+    shS5:"Read-only shield: they investigate, they don't execute",
+    shS6:"A malicious email bounces: reported, not obeyed",
+    shS7:"Report: evidence, root cause and plan with rollback",
+    shS8:"Rodrigo reviews the report and applies the fix",
+    slNote:"Flow illustration · no real data",
+    slList:"Flow steps",
+    slA_guest:"Guest",
+    slA_clf:"Classifier",
+    slA_resv:"Reservations",
+    slA_bill:"Billing (CFDI)",
+    slA_avail:"Availability",
+    slA_rodrigo:"Rodrigo",
+    slS1:"A guest asks about a double room",
+    slS2:"Reception classifies the intent: availability",
+    slS3:"Availability queries Google Sheets via function calling",
+    slS4:"Replies with the available room",
+    slS5:"The guest asks for an invoice for a previous stay",
+    slS6:"Reception classifies: billing (CFDI)",
+    slS7:"Billing asks for the CFDI details",
+    slS8:"Rodrigo designs and configures each agent: persona, rules and tools",
+    /* carrusel de escenas */
+    sbBrand:"Agent team · Power BI",
+    sbMore:"See the team",
+    sbA_build:"Generators",
+    sbA_screen:"Power BI",
+    sbT1:"Plan approved (G0)",
+    sbT2:"Work by stage",
+    sbT3:"Insights and KPIs",
+    sbT4:"Model, DAX, reconciliation",
+    sbT5:"Design and layout",
+    sbT6:"Manual and dictionary",
+    sbT7:"Build PBIR · TMDL",
+    sbT8:"Delivery rejected",
+    sbT9:"QA and acceptance",
+    sbT10:"Published in Power BI",
+    shBrand:"Data-incident harness",
+    shMore:"See the architecture",
+    shA_squad:"Specialists",
+    shT1:"New mission",
+    shT2:"Triage and archive",
+    shT3:"Investigation plan",
+    shT4:"Four in parallel",
+    shT5:"Read-only",
+    shT6:"Malicious email bounces",
+    shT7:"Report with rollback",
+    shT8:"Review and fix",
+    slBrand:"Hotel concierge",
+    slMore:"See the architecture",
+    slT1:"Asks about a double",
+    slT2:"Classifies: availability",
+    slT3:"Queries Google Sheets",
+    slT4:"Room available",
+    slT5:"Asks for an invoice",
+    slT6:"Classifies: billing",
+    slT7:"CFDI details",
+    slT8:"Each agent's design"
   };
   const ES={};
   $$('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(!(k in ES)) ES[k]=el.innerHTML; });
+  $$('template[data-more]').forEach(t=>$$('[data-i18n]',t.content).forEach(el=>{ const k=el.dataset.i18n; if(!(k in ES)) ES[k]=el.innerHTML; }));
   let lang='es';
   try{ const s=localStorage.getItem('rm-lang'); if(s==='en'||s==='es') lang=s; else if((navigator.language||'').slice(0,2)==='en') lang='en'; }catch(e){}
   function setLang(l){
@@ -162,11 +389,49 @@
   /* ---------- AI Lab: window tabs ---------- */
   $$('.win').forEach(win=>{
     const tabs=$$('.win__tabs button',win), panels=$$('.win__panel',win);
-    tabs.forEach(t=>t.addEventListener('click',()=>{
-      tabs.forEach(b=>b.setAttribute('aria-selected',b===t));
+    const wid=(win.closest('[id]')||{}).id||('w'+Math.random().toString(36).slice(2,6));
+    const sel=t=>{
+      tabs.forEach(b=>{ const on=b===t; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; });
       panels.forEach(p=>p.hidden = p.dataset.panel!==t.dataset.view);
-    }));
+    };
+    tabs.forEach(t=>{
+      t.id=wid+'-tab-'+t.dataset.view;
+      const p=panels.find(x=>x.dataset.panel===t.dataset.view);
+      if(p){ p.id=wid+'-panel-'+t.dataset.view; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby',t.id); t.setAttribute('aria-controls',p.id); }
+      t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1;
+      t.addEventListener('click',()=>sel(t));
+      t.addEventListener('keydown',e=>{
+        const i=tabs.indexOf(t); let n=-1;
+        if(e.key==='ArrowRight') n=(i+1)%tabs.length; else if(e.key==='ArrowLeft') n=(i-1+tabs.length)%tabs.length;
+        else if(e.key==='Home') n=0; else if(e.key==='End') n=tabs.length-1;
+        if(n<0) return; e.preventDefault(); tabs[n].focus(); sel(tabs[n]);
+      });
+    });
   });
+
+  /* ---------- AI Lab: Saber más (un solo diálogo) ---------- */
+  const dlg=$('#lab-more');
+  if(dlg && dlg.showModal){
+    const dbody=$('[data-body]',dlg); let opener=null;
+    $$('[data-more]').forEach(btn=>btn.addEventListener('click',()=>{
+      const tpl=$('template[data-more="'+btn.dataset.more+'"]'), art=btn.closest('.lab');
+      if(!tpl) return;
+      dbody.replaceChildren(tpl.content.cloneNode(true));
+      const h=$('h3',dbody); if(h) h.id='lab-more-title';
+      const steps=art&&$('.scene__steps',art);
+      if(steps){
+        const hd=$('.scene__listhead',art);
+        if(hd){ const c=hd.cloneNode(true); c.hidden=false; dbody.appendChild(c); }
+        const c=steps.cloneNode(true); c.hidden=false; c.removeAttribute('data-steps'); dbody.appendChild(c);
+      }
+      const d=lang==='en'?EN:ES;
+      $$('[data-i18n]',dbody).forEach(el=>{ const v=d[el.dataset.i18n]; if(v!=null) el.innerHTML=v; });
+      opener=btn; dlg.showModal(); const cb=$('[data-close]',dlg); if(cb) cb.focus();
+    }));
+    $('[data-close]',dlg).addEventListener('click',()=>dlg.close());
+    dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+    dlg.addEventListener('close',()=>{ dbody.replaceChildren(); if(opener) opener.focus(); });
+  }
 
   /* ---------- AI Lab: scripted chat (recreation) ---------- */
   function playChat(chat){

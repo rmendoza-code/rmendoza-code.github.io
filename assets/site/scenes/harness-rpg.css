@@ -1,0 +1,44 @@
+/* harness-rpg (#lab-harness): solo lo propio; el resto en carousel.css */
+.scene--harness-rpg{--hr:cubic-bezier(.4,0,.2,1)}
+
+/* HUD de guardrails, acumulativo */
+.scene--harness-rpg .scene__hud{position:absolute;z-index:25;top:36px;right:16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;max-width:calc(100cqw - 32px);list-style:none;margin:0;padding:0}
+.scene--harness-rpg .scene__hud li{font-size:8px;letter-spacing:.04em;padding:1px 6px;border:1px solid rgba(255,255,255,.4);border-radius:999px;opacity:.45;transition:opacity .3s,border-color .3s,color .3s,background-color .3s}
+.scene--harness-rpg:not([data-step="0"]):not([data-step="1"]) [data-g="budget"],
+.scene--harness-rpg:not([data-step="0"]):not([data-step="1"]):not([data-step="2"]) [data-g="scope"],
+.scene--harness-rpg:is([data-step="5"],[data-step="6"],[data-step="7"],[data-step="8"]) [data-g="read_only"],
+.scene--harness-rpg:is([data-step="6"],[data-step="7"],[data-step="8"]) :is([data-g="untrusted_input"],[data-g="no_send"]),
+.scene--harness-rpg:is([data-step="7"],[data-step="8"]) [data-g="privacy"]{opacity:1;color:#B8E08C;border-color:#B8E08C;background-color:rgba(14,15,17,.35)}
+
+.scene--harness-rpg .hr-mail,.scene--harness-rpg .fig__bad,.scene--harness-rpg .fig__flag,.scene--harness-rpg .hr-nw,.scene--harness-rpg .fig__ping{opacity:0}
+.scene--harness-rpg .hr-mail[data-on]{opacity:1;animation:hr-drop .75s cubic-bezier(.34,1.3,.5,1) .3s both}
+@keyframes hr-drop{from{transform:translateY(-60px);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+
+.scene--harness-rpg .hr-mk{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .3s cubic-bezier(.16,1,.3,1)}
+.scene--harness-rpg .actor__obj[data-on] .hr-mk{opacity:1;transform:none;transition-delay:calc(.55s + var(--i,0)*.14s)}
+.scene--harness-rpg .hr-mk:nth-of-type(2){--i:1}.scene--harness-rpg .hr-mk:nth-of-type(3){--i:2}.scene--harness-rpg .hr-mk:nth-of-type(4){--i:3}
+
+.scene--harness-rpg [data-actor="h_pipe"] .bot__hold[data-on]{transition-delay:.5s}
+.scene--harness-rpg [data-actor="h_code"] .bot__hold[data-on]{transition-delay:.65s}
+.scene--harness-rpg [data-actor="h_lake"] .bot__hold[data-on]{transition-delay:.8s}
+.scene--harness-rpg [data-actor="h_pipe"][data-pose="work"] :is(.bot__scan,.bot__wing--r,.bot__beak-lo){animation-delay:.12s}
+.scene--harness-rpg [data-actor="h_code"][data-pose="work"] :is(.bot__scan,.bot__wing--r,.bot__beak-lo){animation-delay:.24s}
+.scene--harness-rpg [data-actor="h_lake"][data-pose="work"] :is(.bot__scan,.bot__wing--r,.bot__beak-lo){animation-delay:.36s}
+
+/* escudo, correo malicioso y bandera */
+.scene--harness-rpg [data-actor="shield"][data-pose="on"] .fig__body{animation:hr-rise .7s var(--hr) both}
+@keyframes hr-rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+.scene--harness-rpg .hr-nw[data-on]{opacity:1;animation:hr-nw 2.2s var(--hr) .5s both}
+@keyframes hr-nw{0%{transform:scale(.5);opacity:0}20%,65%{transform:none;opacity:1}100%{transform:scale(.9);opacity:0}}
+.scene--harness-rpg .fig__bad[data-on]{opacity:1;animation:hr-bounce 1.2s var(--hr) .2s both}
+@keyframes hr-bounce{0%{transform:translate(-70px,20px);opacity:0}10%{opacity:1}55%{transform:translate(-6px,0)}70%{transform:translate(-26px,14px) rotate(-18deg)}100%{transform:translate(-34px,34px) rotate(-30deg);opacity:1}}
+.scene--harness-rpg .fig__flag{transform:translateY(8px);transition:opacity .3s,transform .3s}
+.scene--harness-rpg .fig__flag[data-on]{opacity:1;transform:none;transition-delay:1.3s}
+
+.scene--harness-rpg .hr-scroll{opacity:0;transform:scaleY(.05);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .25s,transform .7s var(--hr)}
+.scene--harness-rpg .hr-scroll[data-on]{opacity:1;transform:none;transition-delay:.3s}
+
+@media (max-width:760px){
+  .scene--harness-rpg .scene__hud{top:36px;left:16px;right:auto;justify-content:flex-start;max-width:78cqw}
+  .scene--harness-rpg .scene__ghost{top:19%}
+}

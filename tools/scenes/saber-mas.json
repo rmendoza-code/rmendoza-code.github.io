@@ -1,0 +1,142 @@
+{
+  "lab-bi-agents": {
+    "es": {
+      "tipo": "Sistema multiagente (Claude Code)",
+      "como": "Un orquestador entrevista al usuario, redacta un plan por etapas y reparte el trabajo entre especialistas. El reporte de Power BI sale de generadores en código y un revisor acepta o rechaza cada entrega.",
+      "roles": ["Orquestador", "Analista de datos", "Data engineer", "UX/UI", "Documentador", "Generadores", "Revisor"],
+      "memoria": ["memory.md compartido con el plan aprobado, un escritor por carpeta"],
+      "guardrails": ["Plan aprobado por el usuario antes de construir", "Revisor que acepta o rechaza", "Nivel de validación declarado: preparado, revisado o validado en Power BI"],
+      "stack": ["Claude Code", "Power BI PBIP", "PBIR", "TMDL"]
+    },
+    "en": {
+      "tipo": "Multi-agent system (Claude Code)",
+      "como": "An orchestrator interviews the user, drafts a staged plan and splits the work among specialists. The Power BI report comes out of code generators and a reviewer accepts or rejects each delivery.",
+      "roles": ["Orchestrator", "Data analyst", "Data engineer", "UX/UI", "Documenter", "Generators", "Reviewer"],
+      "memoria": ["Shared memory.md with the approved plan, one writer per folder"],
+      "guardrails": ["Plan approved by the user before building", "Reviewer who accepts or rejects", "Declared validation level: prepared, reviewed or validated in Power BI"],
+      "stack": ["Claude Code", "Power BI PBIP", "PBIR", "TMDL"]
+    }
+  },
+  "lab-harness": {
+    "es": {
+      "tipo": "Harness multiagente (Claude Code), piloto",
+      "como": "Un modelo económico clasifica cada correo o alerta y archiva lo no relacionado. Si es relevante, un orquestador arma un plan y lanza en paralelo cuatro especialistas que investigan en solo lectura. El resultado es un informe con evidencia, causa raíz, plan de corrección con validación y reversa, y un borrador de respuesta.",
+      "roles": ["Triage", "Orquestador", "Modelo semántico", "Pipelines", "Código", "Lakehouse", "Informe"],
+      "guardrails": ["Solo lectura (wrapper con lista blanca y hook)", "Alcance limitado a espacios autorizados", "El correo es dato no confiable (prompt injection)", "Los agentes no envían nada", "Privacidad en el informe", "Tope diario de investigaciones", "Un humano revisa y aplica"],
+      "stack": ["Claude Code", "Microsoft Fabric", "Subagentes en paralelo"]
+    },
+    "en": {
+      "tipo": "Multi-agent harness (Claude Code), pilot",
+      "como": "A low-cost model classifies each email or alert and archives anything unrelated. If it is relevant, an orchestrator builds a plan and launches four specialists in parallel that investigate read-only. The output is a report with evidence, root cause, a fix plan with validation and rollback, and a draft reply.",
+      "roles": ["Triage", "Orchestrator", "Semantic model", "Pipelines", "Code", "Lakehouse", "Report"],
+      "guardrails": ["Read-only (allowlist wrapper and hook)", "Scope limited to authorized workspaces", "Email is untrusted data (prompt injection)", "Agents cannot send anything", "Privacy in the report", "Daily cap on investigations", "A human reviews and applies"],
+      "stack": ["Claude Code", "Microsoft Fabric", "Parallel subagents"]
+    }
+  },
+  "lab-hotel": {
+    "es": {
+      "tipo": "Multi-agente con enrutador (Dify)",
+      "como": "Asistente para huéspedes de un hotel boutique. Un clasificador enruta cada mensaje a uno de tres agentes con function calling, memoria y herramientas propias. Cada agente tiene su persona, sus reglas y solo las herramientas que necesita.",
+      "roles": ["Clasificador", "Reservaciones", "Facturación (CFDI)", "Disponibilidad"],
+      "herramientas": ["search_info_hotel (fuente oficial del hotel)", "Google Sheets batch_get", "Tavily", "Wikipedia"],
+      "memoria": ["Memoria de conversación por agente", "Citas de fuente activadas"],
+      "stack": ["Dify", "gpt-4o-mini", "Function calling"]
+    },
+    "en": {
+      "tipo": "Multi-agent with router (Dify)",
+      "como": "Assistant for guests of a boutique hotel. A classifier routes each message to one of three agents with function calling, memory and their own tools. Each agent has its own persona, rules and only the tools it needs.",
+      "roles": ["Classifier", "Reservations", "Invoicing (CFDI)", "Availability"],
+      "herramientas": ["search_info_hotel (official hotel source)", "Google Sheets batch_get", "Tavily", "Wikipedia"],
+      "memoria": ["Conversation memory per agent", "Source citations enabled"],
+      "stack": ["Dify", "gpt-4o-mini", "Function calling"]
+    }
+  },
+  "lab-langgraph": {
+    "es": {
+      "tipo": "En construcción (Python + LangGraph)",
+      "como": "Port del concierge del hotel de Dify a código, para cubrir lo que un low-code no da. El diseño ya está validado en el prototipo; el grafo con estado tipado, el RAG y los controles se están construyendo.",
+      "roles": ["Guardrail de entrada", "Router", "RAG", "Herramientas", "Validación de RFC", "Aprobación humana"],
+      "herramientas": ["Disponibilidad en Sheets"],
+      "memoria": ["RAG con embeddings y base vectorial (políticas del hotel)", "Estado tipado y memoria"],
+      "guardrails": ["Fuera de tema y datos personales", "Validación de RFC", "Aprobación humana con interrupt() antes de emitir factura"],
+      "stack": ["Python", "LangGraph", "Evaluación con casos de prueba y trazas", "Demo pública y API REST (planeado)"]
+    },
+    "en": {
+      "tipo": "Under construction (Python + LangGraph)",
+      "como": "Port of the hotel concierge from Dify to code, to cover what low-code does not provide. The design is already validated in the prototype; the typed-state graph, the RAG and the controls are being built.",
+      "roles": ["Input guardrail", "Router", "RAG", "Tools", "RFC validation", "Human approval"],
+      "herramientas": ["Availability in Sheets"],
+      "memoria": ["RAG with embeddings and a vector database (hotel policies)", "Typed state and memory"],
+      "guardrails": ["Off-topic and personal data", "RFC validation", "Human approval with interrupt() before issuing an invoice"],
+      "stack": ["Python", "LangGraph", "Evaluation with test cases and traces", "Public demo and REST API (planned)"]
+    }
+  },
+  "lab-mcp": {
+    "es": {
+      "tipo": "Workflow con agente y servidor MCP propio (n8n)",
+      "como": "Las solicitudes entran por webhook, se clasifican y un Switch las enruta a Slack, Notion, Gmail o Sheets. Si hay que agendar, un agente usa un cliente MCP conectado a mi propio servidor MCP.",
+      "roles": ["Clasificador (sub-workflow)", "Switch por categoría", "Agente (OpenAI o Claude)"],
+      "herramientas": ["Slack", "Notion", "Gmail", "Google Sheets"],
+      "mcp": ["Servidor MCP propio (MCP Server Trigger)", "Cliente MCP en el agente", "date_time", "crear_evento (Google Calendar)", "serpapi (búsqueda web)", "enviar_email (Gmail)"],
+      "guardrails": ["Reglas deterministas (Switch) donde bastan", "Workflow global de errores con alerta en Slack"],
+      "stack": ["n8n", "Webhooks", "APIs REST", "Sub-workflows"]
+    },
+    "en": {
+      "tipo": "Workflow with agent and own MCP server (n8n)",
+      "como": "Requests come in through a webhook, are classified and a Switch routes them to Slack, Notion, Gmail or Sheets. When a meeting must be scheduled, an agent uses an MCP client connected to my own MCP server.",
+      "roles": ["Classifier (sub-workflow)", "Switch by category", "Agent (OpenAI or Claude)"],
+      "herramientas": ["Slack", "Notion", "Gmail", "Google Sheets"],
+      "mcp": ["Own MCP server (MCP Server Trigger)", "MCP client in the agent", "date_time", "crear_evento (Google Calendar)", "serpapi (web search)", "enviar_email (Gmail)"],
+      "guardrails": ["Deterministic rules (Switch) where enough", "Global error workflow with Slack alert"],
+      "stack": ["n8n", "Webhooks", "REST APIs", "Sub-workflows"]
+    }
+  },
+  "lab-rag": {
+    "es": {
+      "tipo": "Pipeline RAG (Langflow), caso del diplomado",
+      "como": "Carga el Código Civil Federal, lo divide en fragmentos, genera embeddings y los guarda en una base vectorial. Cada pregunta busca por similitud y un LLM responde apoyado solo en el contexto recuperado.",
+      "memoria": ["Split Text (chunk 1000, overlap 200)", "Embeddings text-embedding-3-small", "AstraDB como vector store (top-4)"],
+      "guardrails": ["Responde \"No lo sé\" si el contexto no alcanza", "Temperatura 0.1"],
+      "stack": ["Langflow", "AstraDB", "OpenAI", "gpt-4o-mini"]
+    },
+    "en": {
+      "tipo": "RAG pipeline (Langflow), diploma project",
+      "como": "It loads the Federal Civil Code, splits it into chunks, generates embeddings and stores them in a vector database. Each question runs a similarity search and an LLM answers using only the retrieved context.",
+      "memoria": ["Split Text (chunk 1000, overlap 200)", "Embeddings text-embedding-3-small", "AstraDB as vector store (top-4)"],
+      "guardrails": ["Answers \"I do not know\" if the context is not enough", "Temperature 0.1"],
+      "stack": ["Langflow", "AstraDB", "OpenAI", "gpt-4o-mini"]
+    }
+  },
+  "lab-fabric": {
+    "es": {
+      "tipo": "Agente de datos (Microsoft Fabric), en producción",
+      "como": "Los usuarios preguntan en lenguaje natural y el agente responde con consultas DAX sobre un modelo semántico en vivo y sus medidas certificadas, no con cifras inventadas.",
+      "herramientas": ["Modelo semántico", "Medidas existentes", "Consultas DAX generadas por el agente"],
+      "guardrails": ["Solo consulta el modelo semántico y sus medidas, así la cifra coincide con el dashboard oficial"],
+      "stack": ["Microsoft Fabric Data Agent", "DAX"]
+    },
+    "en": {
+      "tipo": "Data agent (Microsoft Fabric), in production",
+      "como": "Users ask in natural language and the agent answers with DAX queries over a live semantic model and its certified measures, not with invented figures.",
+      "herramientas": ["Semantic model", "Existing measures", "DAX queries generated by the agent"],
+      "guardrails": ["It only queries the semantic model and its measures, so the figure matches the official dashboard"],
+      "stack": ["Microsoft Fabric Data Agent", "DAX"]
+    }
+  },
+  "lab-auto": {
+    "es": {
+      "tipo": "Automatizaciones con LLM (Make y n8n)",
+      "como": "Flujos donde el LLM es un paso más del proceso de negocio. Cuatro casos: agente de voz que agenda, extracción de facturas a JSON, minutas de reuniones y un asistente de Telegram con notas de voz.",
+      "herramientas": ["Vapi", "Google Calendar", "Google Drive", "Google Sheets", "Fireflies", "Google Docs", "Telegram", "Email"],
+      "guardrails": ["Salida estructurada en JSON", "Enrutamiento condicional (agenda o propone alternativa)"],
+      "stack": ["Make", "n8n", "Webhooks"]
+    },
+    "en": {
+      "tipo": "LLM automations (Make and n8n)",
+      "como": "Flows where the LLM is one more step of the business process. Four cases: a voice agent that schedules, invoice extraction to JSON, meeting minutes and a Telegram assistant that handles voice notes.",
+      "herramientas": ["Vapi", "Google Calendar", "Google Drive", "Google Sheets", "Fireflies", "Google Docs", "Telegram", "Email"],
+      "guardrails": ["Structured JSON output", "Conditional routing (schedules or proposes an alternative)"],
+      "stack": ["Make", "n8n", "Webhooks"]
+    }
+  }
+}
