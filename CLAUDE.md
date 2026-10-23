@@ -23,7 +23,7 @@ Sitio personal publicado con GitHub Pages en https://rmendoza-code.github.io —
 | `dashboards/financial-execution.html` | Caso "Presupuesto vs gasto real" (dashboard Budget vs Expenses, anonimizado) con recreación interactiva |
 | `dashboards/portfolio-overview.html` | Caso "Portafolio de proyectos" (reporte que reemplaza la PPT mensual de un portafolio regional, anonimizado) |
 | `dashboards/cloud-billing.html` | Caso "Consumo cloud" (dashboard de consumo Azure, anonimizado, recursos con nombres genéricos) |
-| `dashboards/training-app.html` | Caso Training App (todavía nombra a CIMMYT) |
+| `dashboards/training-app.html` | Caso Training App (anonimizado el 2026-10-18) |
 | `dashboards/rams-mantenimiento.html` | Página "en construcción" con vista previa |
 | `assets/site/db.css` | Estilos compartidos de las recreaciones interactivas (KPIs, barras de ejecución, tablas) |
 | `assets/i18n.js` + `I18N.register({...})` | Motor ES⇄EN de las páginas de `dashboards/` (traduce nodos de texto exactos) |
@@ -42,22 +42,24 @@ Sitio personal publicado con GitHub Pages en https://rmendoza-code.github.io —
 ## Flujo de trabajo
 1. Editar HTML/CSS/JS directamente (sitio estático, sin build). Si cambias un CSS o JS, sube el `?v=AAAAMMDD` de sus enlaces en `index.html` y `dashboards/*.html` para que el navegador no use la versión en caché.
 2. Probar en local: `python tools/serve.py` → http://127.0.0.1:8000 (`http.server` no soporta Range y el video del hero no hace scrub) (revisa ES y EN, escritorio y móvil).
-3. Verificar enlaces y anclas antes de publicar (todas las anclas que usa el CV: `ai-lab, capacidades, lab-hotel, lab-mcp, lab-rag, lab-fabric, lab-auto, lab-langgraph, tsp, dashboards`).
+3. Verificar enlaces y anclas antes de publicar (todas las anclas que usa el CV: `ai-lab, capacidades, lab-hotel, lab-mcp, lab-rag, lab-fabric, lab-auto, lab-langgraph, tsp, dashboards`; además `lab-harness` y `lab-bi-agents` cuando se agreguen al CV). Si agregas una página pública en `dashboards/`, súmala a `sitemap.xml`.
 4. Regenerar derivados si cambió su fuente: `node tools/render.js cv` y `node tools/render.js og` (requiere Playwright).
 5. `git add -A && git commit && git push origin main` → GitHub Pages publica en 1–2 min.
 
-## Estado al 2026-10-16
+## Estado al 2026-10-23
 - Publicado: v2 (rediseño), v3 (AI Lab + matriz + diplomado), v4 (dashboards rediseñados), CVs, casos Cloud billing y Training App, `CLAUDE.md` + `tools/`.
 - Publicado: **hero v5** — video del avatar en 2K sobre azul noche → cobalto, controlado por el mouse (scrub) y reproducido una vez en móvil, con máquina de escribir y píldoras. Rodrigo lo aprobó.
 - Hero revisado por Rodrigo en su celular el 2026-10-12: se ve bien.
 - 2026-10-16: AI Lab con dos ventanas nuevas: harness multiagente de incidentes de datos (piloto de 2 días: arquitectura, 5 resultados con tiempo y costo, guardrails) y equipo de agentes que construye dashboards (equipo y etapas G0–G8). **Regla de Rodrigo: todo lo de su trabajo actual va anonimizado, solo resultados y diagramas;** sin nombres de workspaces, modelos, asuntos de correo ni cifras de la organización. Matriz: guardrails/HITL pasa a ✓ y se agrega la fila "Evaluación de agentes (evals) y control de costo" (◐).
-- Postulación en curso: vacante *Generative / Agentic AI Engineer* (reclutadora: Myrna Arredondo, myrna.arredondo@mystratis.com). Correo redactado; enviar con el CV adjunto.
+- 2026-10-18: dashboards anonimizados (presupuesto vs gasto real, portafolio de proyectos, consumo cloud y Training App); `#dashboards` pasa a archivero de expedientes; versiones `?v=` en CSS/JS.
+- 2026-10-23: `sitemap.xml` con todas las páginas públicas de `dashboards/` (RAMS queda fuera por `noindex`); las imágenes de `index.html` llevan `width`/`height` y `img{height:auto}` para evitar saltos de layout.
+- Postulación en curso: vacante *Generative / Agentic AI Engineer* (datos de la reclutadora fuera del repo). Correo redactado; enviar con el CV adjunto. **El PDF del CV es del 2026-09-29 y aún no incluye los sistemas multiagente.**
 
 ## Pendientes / siguientes pasos
 1. **Proyecto insignia:** portar el concierge del hotel a Python + LangGraph (RAG con base vectorial, guardrails, validación de RFC, `interrupt()` para aprobación humana, evaluación, demo pública). Al terminar, actualizar `#lab-langgraph`, la matriz (◐ → ✓) y el CV.
 2. Confirmar estado de módulos 5–6 del diplomado (hoy marcados "En curso").
 3. Completar el caso RAMS (hoy "en construcción"). Los casos de dashboards de CIMMYT van anonimizados: sin logo, colores de marca, nombres de unidades, personas, recursos, workspaces ni cifras reales; las recreaciones usan datos inventados.
-4. Decidir si se nombra a CIMMYT en las páginas de caso o se generaliza.
+4. Decidir si se nombra a CIMMYT en el landing: hoy aparece en la matriz (evidencia "Fabric data agents · CIMMYT"), la trayectoria y el FAQ; las páginas de caso ya no lo nombran.
 5. Limitar gasto de OpenAI del agente público de Dify.
 6. **Ahorro estimado** de los dos sistemas multiagente: falta el punto de partida de Rodrigo (horas manuales por caso, casos al mes, horas del Excel mensual). Fórmula: (horas manuales − horas de revisión) × casos/mes × costo/hora − costo de agentes. No publicar cifras de ahorro sin ese dato.
 7. Correr los 3 jueces de evals del harness (USD 4–12 equivalentes) y, con resultados, actualizar la ventana `#lab-harness`.
